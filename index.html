@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advog.IA Segurança — Idarlan Rogerio Dias Magalhaes, AI Security Engineer</title>
+  <meta name="description" content="Portfólio executivo da frente Camada Anticorrupção &amp; Segurança do projeto Advog.IA (SiDi / PECE Poli-USP): 57 propostas em 14 documentações, CARD-07, riscos, LGPD e próximos passos." />
+  <meta name="author" content="Idarlan Rogerio Dias Magalhaes" />
+  <meta name="theme-color" content="#0e382b" />
+
+  <!-- Open Graph / WhatsApp / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Advog.IA Segurança" />
+  <meta property="og:title" content="Advog.IA Segurança — Idarlan Rogerio Dias Magalhaes, AI Security Engineer" />
+  <meta property="og:description" content="Camada Anticorrupção &amp; Segurança do Advog.IA (SiDi/PECE Poli-USP): alerta central local × nuvem, 57 propostas de segurança em 14 documentações, 10 riscos e checklist LGPD." />
+  <meta property="og:url" content="https://idarlandias.github.io/advogia-seguranca/" />
+  <meta property="og:image" content="https://idarlandias.github.io/advogia-seguranca/og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Advog.IA Segurança — Idarlan Rogerio Dias Magalhaes, AI Security Engineer" />
+  <meta name="twitter:description" content="Portfólio da frente de segurança do Advog.IA: 57 propostas, 28 de prioridade alta, 14 documentações, CARD-07 e checklist LGPD." />
+  <meta name="twitter:image" content="https://idarlandias.github.io/advogia-seguranca/og-cover.png" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e382b'/%3E%3Cpath d='M32 10L14 18v13c0 11.4 7.7 21.8 18 25 10.3-3.2 18-13.6 18-25V18L32 10z' fill='none' stroke='%23e5b95c' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M24 32.5l5.5 5.5 11-11.5' fill='none' stroke='%235eead4' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <!-- ======================================================================
+       1. CABEÇALHO EXECUTIVO
+  ======================================================================= -->
+  <header class="exec-header" id="topo">
+    <div class="container">
+      <div class="exec-header__top">
+        <div class="exec-brand">
+          <span class="exec-brand__dot" aria-hidden="true"></span>
+          <span>Advog.IA <span class="muted-on-dark">(LexMind)</span> · Residência SiDi / PECE Poli-USP</span>
+        </div>
+        <div class="exec-actions no-print">
+          <button type="button" class="btn-header" id="btn-copy-link" aria-label="Copiar link desta página">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span id="copy-link-label">Copiar link</span>
+          </button>
+          <button type="button" class="btn-header btn-header--gold" id="btn-print" aria-label="Imprimir ou salvar em PDF">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Salvar PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="exec-header__grid">
+        <div class="exec-header__identity">
+          <p class="exec-eyebrow">Frente: Camada Anticorrupção &amp; Segurança</p>
+          <h1 class="exec-name">Idarlan Rogerio Dias Magalhaes</h1>
+          <p class="exec-role">AI Security Engineer</p>
+
+          <ul class="scope-badges" aria-label="Selos de escopo da frente de segurança">
+            <li><span class="scope-badge">ACL</span></li>
+            <li><span class="scope-badge">Anti-Prompt-Injection</span></li>
+            <li><span class="scope-badge">PII/LGPD</span></li>
+            <li><span class="scope-badge">LexML</span></li>
+            <li><span class="scope-badge scope-badge--gold">Groundedness ≥96%</span></li>
+          </ul>
+        </div>
+
+        <aside class="exec-context-card" aria-label="Contexto do produto Advog.IA">
+          <div class="exec-context-card__title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Contexto do Produto &amp; Escopo</span>
+          </div>
+          <p>
+            <strong>Advog.IA (LexMind)</strong> é um co-piloto jurídico de alta precisão com RAG + agentes para advogados autônomos e pequenas/médias bancas: lê PDFs de processo de até <strong>150 MB</strong>, indexa com RAG, responde ancorado com citação de folha <code>[Fls.]</code>, busca jurisprudência real no <strong>LexML</strong> com URN e opera por personas jurídicas.
+          </p>
+          <p class="exec-context-card__note">
+            Este documento consolida exclusivamente a frente de <strong>Camada Anticorrupção &amp; Segurança</strong> para revisão e aprovação do dono do projeto (Antonio Daniel).
+          </p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       NAVEGAÇÃO FIXA POR SEÇÕES
+  ======================================================================= -->
+  <nav class="sticky-nav no-print" aria-label="Navegação por seções">
+    <div class="container">
+      <ul class="sticky-nav__list" id="section-nav">
+        <li>
+          <a href="#kpis" class="nav-link active" data-section="kpis">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span>Indicadores</span>
+          </a>
+        </li>
+        <li>
+          <a href="#alerta" class="nav-link" data-section="alerta">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Alerta Central</span>
+          </a>
+        </li>
+        <li>
+          <a href="#pilares" class="nav-link" data-section="pilares">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>4 Pilares</span>
+          </a>
+        </li>
+        <li>
+          <a href="#entregas" class="nav-link" data-section="entregas">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>Entregas &amp; Gates</span>
+          </a>
+        </li>
+        <li>
+          <a href="#propostas" class="nav-link" data-section="propostas">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            <span>57 Propostas</span>
+          </a>
+        </li>
+        <li>
+          <a href="#top5" class="nav-link" data-section="top5">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Top 5</span>
+          </a>
+        </li>
+        <li>
+          <a href="#riscos" class="nav-link" data-section="riscos">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Riscos (10)</span>
+          </a>
+        </li>
+        <li>
+          <a href="#checklist" class="nav-link" data-section="checklist">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>LGPD</span>
+          </a>
+        </li>
+        <li>
+          <a href="#perguntas" class="nav-link" data-section="perguntas">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Perguntas</span>
+          </a>
+        </li>
+        <li>
+          <a href="#equipe" class="nav-link" data-section="equipe">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Equipe</span>
+          </a>
+        </li>
+        <li>
+          <a href="#encaminhamento" class="nav-link" data-section="encaminhamento">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <span>Encaminhamento</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="conteudo-principal" class="main-content">
+    <div class="container">
+
+      <!-- ==================================================================
+           2. INDICADORES (KPIs CLICÁVEIS)
+      =================================================================== -->
+      <section class="section" id="kpis" aria-labelledby="kpis-heading">
+        <h2 id="kpis-heading" class="sr-only">Indicadores principais da frente de segurança</h2>
+        <div class="kpi-grid">
+          <a href="#propostas" class="kpi-card" data-filter-trigger="Todas">
+            <span class="kpi-card__value" id="kpi-total-proposals">57</span>
+            <span class="kpi-card__label">Propostas de melhoria</span>
+            <span class="kpi-card__meta">Ver lista completa →</span>
+          </a>
+          <a href="#propostas" class="kpi-card kpi-card--danger" data-filter-trigger="Alta">
+            <span class="kpi-card__value" id="kpi-high-proposals">28</span>
+            <span class="kpi-card__label">De prioridade alta</span>
+            <span class="kpi-card__meta">Filtrar prioridade alta →</span>
+          </a>
+          <a href="#propostas" class="kpi-card" data-filter-trigger="Todas">
+            <span class="kpi-card__value" id="kpi-total-docs">14</span>
+            <span class="kpi-card__label">Documentações analisadas</span>
+            <span class="kpi-card__meta">4 a 5 propostas por doc →</span>
+          </a>
+          <a href="#entregas" class="kpi-card kpi-card--gold">
+            <span class="kpi-card__value kpi-card__value--mono">CARD-07</span>
+            <span class="kpi-card__label">Urgente em execução</span>
+            <span class="kpi-card__meta">Blindagem ACL &amp; PII →</span>
+          </a>
+          <a href="#pilares" class="kpi-card kpi-card--emerald">
+            <span class="kpi-card__value">96%</span>
+            <span class="kpi-card__label">Meta de groundedness</span>
+            <span class="kpi-card__meta">Avaliação automatizada →</span>
+          </a>
+          <a href="#riscos" class="kpi-card">
+            <span class="kpi-card__value" id="kpi-total-risks">10</span>
+            <span class="kpi-card__label">Riscos registrados</span>
+            <span class="kpi-card__meta">Ver matriz de riscos →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           3. ALERTA CENTRAL (DESTAQUE EXECUTIVO)
+      =================================================================== -->
+      <section class="section" id="alerta" aria-labelledby="alerta-heading">
+        <div class="alert-executive" role="region" aria-labelledby="alerta-heading">
+          <div class="alert-executive__badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>ALERTA CENTRAL · DECISÃO EXECUTIVA NECESSÁRIA</span>
+          </div>
+          <h2 id="alerta-heading" class="alert-executive__title">
+            Contradição “100% local” × nuvem do Google Gemini
+          </h2>
+          <div class="alert-executive__grid">
+            <div class="alert-executive__body">
+              <p>
+                O projeto promete <strong>“RAG 100% local, o PDF nunca sai”</strong>, mas o MVP chama a <strong>API do Google Gemini na nuvem</strong>. Na prática, trechos dos autos — mesmo mascarados — sairiam para um terceiro.
+              </p>
+              <p>
+                Hoje o quadro não define o que exatamente é enviado, se o provedor retém ou usa os dados para treinamento, nem DPA/subprocessadores e residência de dados.
+              </p>
+            </div>
+            <div class="alert-executive__decision">
+              <h3>O que precisa ser decidido explicitamente</h3>
+              <ul>
+                <li>O que exatamente sai do ambiente local para o LLM (e o que nunca pode sair).</li>
+                <li>Política de retenção e uso para treinamento pelo provedor.</li>
+                <li>DPA, lista de subprocessadores e residência de dados.</li>
+                <li>Alinhamento entre arquitetura real e discurso comercial — coração da promessa de sigilo perante <strong>cliente, OAB e LGPD</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           4. RESPONSABILIDADES DA FRENTE EM 4 PILARES
+      =================================================================== -->
+      <section class="section" id="pilares" aria-labelledby="pilares-heading">
+        <div class="section-header">
+          <p class="section-eyebrow">Escopo da Frente</p>
+          <h2 id="pilares-heading" class="section-title">Responsabilidades em 4 Pilares</h2>
+          <p class="section-subtitle">
+            Camada Anticorrupção &amp; Segurança — guardrails, proteção de dados pessoais, validação oficial de jurisprudência e fidelidade probatória.
+          </p>
+        </div>
+        <div class="grid-2" id="pillars-grid"></div>
+      </section>
+
+      <!-- ==================================================================
+           5. MINHAS ENTREGAS E GATES
+      =================================================================== -->
+      <section class="section" id="entregas" aria-labelledby="entregas-heading">
+        <div class="section-header">
+          <p class="section-eyebrow">Execução &amp; Qualidade</p>
+          <h2 id="entregas-heading" class="section-title">Minhas Entregas e Gates</h2>
+          <p class="section-subtitle">
+            Cards ativos, épico estruturante e critérios de aprovação técnica e forense antes da evolução para o piloto.
+          </p>
+        </div>
+
+        <div class="deliverables-layout">
+          <div>
+            <h3 class="subsection-title">Cards &amp; Épico</h3>
+            <div class="stack-md" id="deliverables-list"></div>
+          </div>
+          <div>
+            <h3 class="subsection-title">Gates de Aprovação</h3>
+            <div class="stack-md" id="gates-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           6. PROPOSTAS DE MELHORIA — SEGURANÇA (57 PROPOSTAS / 14 DOCS)
+      =================================================================== -->
+      <section class="section" id="propostas" aria-labelledby="propostas-heading">
+        <div class="section-header">
+          <p class="section-eyebrow">Análise das 14 Documentações</p>
+          <h2 id="propostas-heading" class="section-title">Propostas de Melhoria — Segurança</h2>
+          <p class="section-subtitle">
+            57 propostas distribuídas em 14 documentações (de 4 a 5 por documentação), sendo 28 de prioridade alta, 25 média e 4 baixa.
+          </p>
+        </div>
+
+        <!-- Aviso de escopo obrigatório no topo da seção -->
+        <div class="scope-notice" role="note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <p>
+            <strong>Aviso de escopo:</strong> Todas as propostas são requisitos de segurança sob minha responsabilidade; quando um colega aparece, é só como interface de execução, não como dono da proposta. Nada foi lançado no kanban — aguardando aprovação do dono do projeto.
+          </p>
+        </div>
+
+        <!-- Gráficos calculados dinamicamente dos dados -->
+        <div class="charts-grid">
+          <article class="card chart-card" aria-labelledby="chart-donut-title">
+            <div class="chart-card__header">
+              <h3 id="chart-donut-title">Distribuição por Prioridade</h3>
+              <span class="chart-card__badge" id="chart-donut-total">57 propostas</span>
+            </div>
+            <div class="donut-layout">
+              <div class="donut-wrap" id="donut-chart" role="img" aria-label="Gráfico de rosca: 28 prioridade alta, 25 média e 4 baixa"></div>
+              <ul class="donut-legend" id="donut-legend"></ul>
+            </div>
+          </article>
+
+          <article class="card chart-card" aria-labelledby="chart-bars-title">
+            <div class="chart-card__header">
+              <h3 id="chart-bars-title">Propostas por Documentação (14)</h3>
+              <span class="chart-card__badge">Alta · Média · Baixa</span>
+            </div>
+            <div class="bars-list" id="bars-chart" role="img" aria-label="Gráfico de barras de propostas por documentação"></div>
+          </article>
+        </div>
+
+        <!-- Barra de filtros e busca -->
+        <div class="filter-bar no-print" role="search" aria-label="Filtrar propostas de segurança">
+          <div class="filter-pills" role="group" aria-label="Filtro por prioridade" id="priority-filters">
+            <button type="button" class="filter-pill active" data-priority="Todas" aria-pressed="true">
+              Todas <span class="pill-count" id="count-todas">57</span>
+            </button>
+            <button type="button" class="filter-pill filter-pill--alta" data-priority="Alta" aria-pressed="false">
+              Alta <span class="pill-count" id="count-alta">28</span>
+            </button>
+            <button type="button" class="filter-pill filter-pill--media" data-priority="Média" aria-pressed="false">
+              Média <span class="pill-count" id="count-media">25</span>
+            </button>
+            <button type="button" class="filter-pill filter-pill--baixa" data-priority="Baixa" aria-pressed="false">
+              Baixa <span class="pill-count" id="count-baixa">4</span>
+            </button>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <label for="proposal-search" class="sr-only">Buscar propostas por texto ou documentação</label>
+            <input
+              type="search"
+              id="proposal-search"
+              class="search-input"
+              placeholder="Buscar por termo, documentação, LGPD, URN, CARD-07..."
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear" id="btn-clear-search" hidden aria-label="Limpar busca">Limpar</button>
+          </div>
+        </div>
+
+        <div class="filter-status" id="filter-status" aria-live="polite">
+          Exibindo <strong>57</strong> de 57 propostas em <strong>14</strong> documentações.
+        </div>
+
+        <!-- Grade das 14 documentações com as 57 propostas -->
+        <div class="proposals-grid" id="proposals-grid"></div>
+      </section>
+
+      <!-- ==================================================================
+           7. AS 5 PARA ATACAR PRIMEIRO
+      =================================================================== -->
+      <section class="section" id="top5" aria-labelledby="top5-heading">
+        <div class="section-header">
+          <p class="section-eyebrow">Sequenciamento Recomendado</p>
+          <h2 id="top5-heading" class="section-title">As 5 para Atacar Primeiro</h2>
+          <p class="section-subtitle">
+            Ordem sugerida para entrada imediata no kanban após aprovação do dono do projeto.
+          </p>
+        </div>
+        <ol class="top5-grid" id="top5-list"></ol>
+      </section>
+
+      <!-- ==================================================================
+           8. REGISTRO DE RISCOS (10)
+      =================================================================== -->
+      <section class="section" id="riscos" aria-labelledby="riscos-heading">
+        <div class="section-header">
+          <p class="section-eyebrow">Gestão de Riscos</p>
+          <h2 id="riscos-heading" class="section-title">Registro de Riscos (10)</h2>
+          <p class="section-subtitle">
+            Riscos técnicos, éticos, regulatórios e operacionais mapeados para o domínio jurídico do Advog.IA.
+          </p>
+        </div>
+
+        <div class="severity-summary" id="severity-summary" aria-label="Resumo de riscos por severidade"></div>
+        <div class="grid-2" id="risks-grid"></div>
+      </section>
+
+      <!-- ==================================================================
+           9. CHECKLIST LGPD & GOVERNANÇA
+      =================================================================== -->
+      <section class="section" id="checklist" aria-labelledby="checklist-heading">
+        <div class="section-header">
+          <p class="section-eyebrow">Diagnóstico de Conformidade</p>
+          <h2 id="checklist-heading" class="section-title">Checklist LGPD &amp; Governança</h2>
+          <p class="section-subtitle">
+            Comparativo entre os mecanismos já alegados/previstos no projeto e as lacunas de segurança e governança ainda abertas.
+          </p>
+        </div>
+
+        <div class="card progress-card">
+          <div class="progress-card__top">
+            <div>
+              <h3 class="progress-card__title">Cobertura Mapeada (Alegados × Lacunas)</h3>
+              <p class="progress-card__desc" id="checklist-progress-desc"></p>
+            </div>
+            <span class="progress-card__pct" id="checklist-progress-pct">39%</span>
+          </div>
+          <div class="progress-track" role="progressbar" id="checklist-progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="39" aria-label="Proporção de mecanismos alegados sobre total de itens do checklist LGPD e governança">
+            <div class="progress-fill" id="checklist-progress-fill" style="width: 39%"></div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card checklist-col checklist-col--ok">
+            <div class="checklist-col__header">
+              <span class="status-pill status-pill--emerald">Mecanismos alegados no projeto</span>
+              <span class="checklist-col__count" id="claimed-count">7 itens</span>
+            </div>
+            <ul class="check-list" id="claimed-list"></ul>
+          </article>
+
+          <article class="card checklist-col checklist-col--gap">
+            <div class="checklist-col__header">
+              <span class="status-pill status-pill--danger">Lacunas identificadas</span>
+              <span class="checklist-col__count" id="gaps-count">11 itens</span>
+            </div>
+            <ul class="check-list" id="gaps-list"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           10. PERGUNTAS ABERTAS (5)
+      =================================================================== -->
+      <section class="section" id="perguntas" aria-labelledby="perguntas-heading">
+        <div class="section-header">
+          <p class="section-eyebrow">Alinhamento Necessário</p>
+          <h2 id="perguntas-heading" class="section-title">Perguntas Abertas (5)</h2>
+          <p class="section-subtitle">
+            Decisões pendentes com o dono do projeto e lideranças técnicas que destravam arquitetura, escopo e homologação.
+          </p>
+        </div>
+        <div class="grid-2" id="questions-grid"></div>
+      </section>
+
+      <!-- ==================================================================
+           11. EQUIPE E INTERFACES (3 COLUNAS NO DESKTOP)
+      =================================================================== -->
+      <section class="section" id="equipe" aria-labelledby="equipe-heading">
+        <div class="section-header">
+          <p class="section-eyebrow">Colaboração Multidisciplinar</p>
+          <h2 id="equipe-heading" class="section-title">Equipe e Interfaces com Segurança</h2>
+          <p class="section-subtitle">
+            Os 7 integrantes do projeto Advog.IA e os pontos em que cada frente encosta nos requisitos de segurança.
+          </p>
+        </div>
+        <div class="team-grid" id="team-grid"></div>
+      </section>
+
+      <!-- ==================================================================
+           12. ENCAMINHAMENTO
+      =================================================================== -->
+      <section class="section" id="encaminhamento" aria-labelledby="encaminhamento-heading">
+        <div class="card next-steps-card">
+          <div class="next-steps-card__header">
+            <p class="section-eyebrow">Próximos Passos com o Dono do Projeto</p>
+            <h2 id="encaminhamento-heading" class="section-title">Encaminhamento</h2>
+          </div>
+
+          <div class="grid-2 next-steps-grid">
+            <ol class="steps-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <strong>Aprovação ou ajuste da lista e prioridades</strong>
+                  <p>Revisão pelo Antonio Daniel das 57 propostas (especialmente as 28 de prioridade alta) antes de qualquer lançamento no quadro.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <strong>Decisão conjunta sobre “100% local × nuvem”</strong>
+                  <p>Alinhar arquitetura, subprocessadores/DPA do Gemini e discurso comercial, garantindo consistência com cliente, OAB e LGPD.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <strong>Lançamento no kanban como cards</strong>
+                  <p>Com a aprovação do dono, lançar as propostas aprovadas no kanban como cards, começando pelas <strong>5 primeiras</strong>.</p>
+                </div>
+              </li>
+            </ol>
+
+            <div class="next-steps-callout">
+              <h3>Disponibilidade para alinhamento</h3>
+              <p>
+                Nenhuma proposta foi lançada no kanban até o momento. Aguardo sua aprovação para abrir os cards — e, se preferir, podemos fazer uma <strong>conversa rápida para passar pelas 28 propostas de prioridade alta</strong> e fechar o direcionamento do ponto local × nuvem.
+              </p>
+              <div class="signature-block">
+                <strong>Idarlan Rogerio Dias Magalhaes</strong>
+                <span>AI Security Engineer · Camada Anticorrupção &amp; Segurança</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ======================================================================
+       RODAPÉ
+  ======================================================================= -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand">
+        Idarlan Rogerio Dias Magalhaes — AI Security Engineer · Advog.IA · SiDi/PECE Poli-USP
+      </p>
+      <p class="site-footer__date">
+        Atualizado em <time datetime="2026-12-11">11/12/2026</time>
+      </p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
