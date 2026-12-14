@@ -1,3 +1,5 @@
+<img src="og-cover.png" alt="Capa do Advog.IA Segurança" width="100%" />
+
 # Advog.IA Segurança — Portfólio Executivo
 
 Site estático da frente **Camada Anticorrupção & Segurança** do projeto **Advog.IA (LexMind)** (Residência SiDi / PECE Poli-USP), de **Idarlan Rogerio Dias Magalhaes — AI Security Engineer**.
